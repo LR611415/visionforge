@@ -11,9 +11,18 @@ SemVer (with `-rc` prereleases for the harness this plugin targets).
 | 0.1.8 及更早 | ≤ 2026-09-27 | harness 0.1.x 早期 | — | 基于 liustack/modlens 3.26.3 的分叉/桥接版（品牌化 + 初步集成） |
 | 0.1.9 | 2026-09-28 | harness 0.1.7-rc.1 | — | 连接层重写第一版（约 90% 自研，保留上游致谢），功能基线 |
 | 0.1.10 | 2026-09-30 | harness 0.1.7 系列（-rc.1 / -rc.2） | v2.0.14（2026-09 实测） | 0.1.9 增强版：内容合规、设置卡片、上架准备 |
-| 0.2.1（当前） | 2026-10-02 | harness 0.2.0-rc.2（2026-10 实测）；兼容 0.1.7 系列 | v2.0.17（2026-10 实测） | 0.1.10 增强版：提示词 100 字门槛 + 六维检测强化 + 细节写作指南 + 多图并行不超时等 5-bug 修复 |
+| 0.2.1 | 2026-10-02 | harness 0.2.0-rc.2（2026-10 实测）；兼容 0.1.7 系列 | v2.0.17（2026-10 实测） | 0.1.10 增强版：提示词 100 字门槛 + 六维检测强化 + 细节写作指南 + 多图并行不超时等 5-bug 修复 |
+| 0.3.1（当前） | 2026-12-24 | harness 0.3.0-rc.5（实测）；兼容 0.2.x | — | 0.3.0 适配：`engines.dsh` 声明、设置卡片迁移到 `settings.section`、移除 client-ui-primitives 依赖 |
 
-安装层面（npm `peerDependencies`）：`@deepseek-ai/dsh-client-ui-primitives` 允许 `>=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-0 <0.3.0-0`（即 harness 0.1.x 与 0.2.x 系列均可安装），上表为实测版本。
+安装层面：自 0.3.1 起改用 `engines.dsh`（`^0.3.0-rc.5`）声明兼容范围，不再依赖 `@deepseek-ai/dsh-client-ui-primitives` peerDependency。
+
+## [0.3.1] — 2026-12-24
+
+### Changed
+- **harness 0.3.0 安装层适配**：`engines.dsh` 声明 `^0.3.0-rc.5`，移除已废弃的 `@deepseek-ai/dsh-client-ui-primitives` peerDependency（0.3.0 起禁止加载 Harness Client 包）。
+- **设置卡片槽位迁移**：`settings.plugins.tab` → `settings.section`（0.3.0 起设置页改为 section 列表，旧 plugins.tab 槽位已移除）。
+- **宿主 settings 服务 API 适配**：`settings.register()` → `settings.configure({ auto: false })`。
+- **webServer 路由登记**：移除已废弃的 `name` 字段（0.3.0 起路由以 `kind` + `path` 唯一）。
 
 ## [0.2.1] — 2026-10-02
 

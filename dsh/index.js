@@ -2752,7 +2752,6 @@ function registerHostRoutes(ctx, ownProviders, config = {}) {
     // 粘贴路由：GET 判定（该模型是否接管），POST 落盘。
     const verdicts = new Map()
     scope.webServer.register({
-      name: 'visionforge-paste',
       kind: 'exact',
       path: '/visionforge/paste',
       handler: async (req, res) => {
@@ -2827,7 +2826,6 @@ function registerHostRoutes(ctx, ownProviders, config = {}) {
     })
     // 设置页打开路由（client 卡片「打开完整设置页」链接的目标）。
     scope.webServer.register({
-      name: 'visionforge-open-settings-page',
       kind: 'exact',
       path: '/visionforge/open-settings-page',
       handler: async (req, res) => {
@@ -2850,7 +2848,6 @@ function registerHostRoutes(ctx, ownProviders, config = {}) {
     })
     // 配置路由：GET 摘要 / POST 应用补丁。
     scope.webServer.register({
-      name: 'visionforge-config',
       kind: 'exact',
       path: '/visionforge/config',
       handler: async (req, res) => {
@@ -3034,16 +3031,15 @@ export function apply(ctx, config = {}) {
   // 宿主路由（粘贴 / 配置）。
   registerHostRoutes(ctx, ownProviders, config)
 
-  // 设置命名空间（让设置卡片可派发）。
+  // 设置命名空间：0.3.0 起 settings 服务改为 configure()；自定义设置页由 client 侧
+  // settings.section 槽位承载，宿主侧只需声明"非自动生成"。
   if (config.settingsCard !== false && typeof ctx.inject === 'function') {
     ctx.inject(['settings'], (scope) => {
       try {
-        const passThrough = (value) => ({ ...(value ?? {}) })
-        passThrough.toJSON = () => ({
-          uid: 0,
-          refs: { 0: { type: 'object', meta: { default: {} }, dict: {} } },
-        })
-        scope.settings.register('visionforge', passThrough, { base: {} })
+        if (typeof scope.settings?.configure === 'function') {
+          const dispose = scope.settings.configure({ auto: false })
+          if (typeof ctx.effect === 'function') ctx.effect(() => dispose)
+        }
       } catch (error) {
         console.error(`[visionforge] settings namespace skipped: ${error}`)
       }

@@ -1,6 +1,6 @@
 {
     "name": "@lr611/visionforge",
-    "version": "0.2.1",
+    "version": "0.3.1",
     "description": "VisionForge: vision understanding + image generation for DeepSeek Harness (DSH)",
     "type": "module",
     "bin": {
@@ -40,7 +40,8 @@
         "url": "git+https://github.com/LR611415/visionforge.git"
     },
     "engines": {
-        "node": ">=22.19"
+        "node": ">=22.19",
+        "dsh": "^0.3.0-rc.5"
     },
     "dependencies": {
         "commander": "^13.1.0"
@@ -60,8 +61,5 @@
             "platform": "web",
             "immediately": true
         }
-    },
-    "peerDependencies": {
-        "@deepseek-ai/dsh-client-ui-primitives": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-0 <0.3.0-0"
     }
 }

@@ -1,6 +1,6 @@
 // VisionForge — 浏览器端（client half）。
 // 职责：① 粘贴图片接管（转路径/预览浮条）；② 生成图预览样式（90px 缩略图、
-// 点击走系统图片查看器、下载走本地保存）；③ 设置卡片（settings.plugins.tab 槽位）。
+// 点击走系统图片查看器、下载走本地保存）；③ 设置卡片（settings.section 槽位）。
 // 与宿主通信全部走插件自有回环路由（/visionforge/*），不触碰宿主内部 API 之外的任何东西。
 window.__ModuleLoader__.load({
   id: '@lr611/visionforge',
@@ -628,7 +628,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // ---- 设置卡片（settings.plugins.tab 槽位）----------------------------------
+    // ---- 设置卡片（settings.section 槽位）------------------------------------
     var ENGINES = [
       { id: 'antigravity-cli', label: 'Antigravity', keyless: true, baseUrl: '', models: [] },
       { id: 'gemini-api', label: 'Gemini', keyless: false, baseUrl: 'https://generativelanguage.googleapis.com', models: ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-pro'] },
@@ -782,11 +782,11 @@ window.__ModuleLoader__.load({
       return { type: 'password' }
     }
 
-    function ConfigCard(react, ui) {
+    function ConfigCard(react) {
       var useState = react.useState
       var useEffect = react.useEffect
       var div = react.createElement('div', null)
-      var CustomSectionComp = CustomSection(react, ui)
+      var CustomSectionComp = CustomSection(react)
 
       function Field(props) {
         return react.createElement(
@@ -1168,7 +1168,7 @@ window.__ModuleLoader__.load({
 
     // 自定义引擎（翻译器）：由引擎下拉"＋ 添加自定义引擎…"展开（受控组件）。
     // 只填引擎名称；接口地址/API 密钥/模型用卡片下方通用字段填写，点主「保存」后生效。
-    function CustomSection(react, ui) {
+    function CustomSection(react) {
       var useState = react.useState
       var famLabel = { 'openai-compatible': 'OpenAI 兼容', anthropic: 'Anthropic', gemini: 'Gemini', 'raw-base64': '私有端点', 'dashscope-image': 'DashScope 生图', 'openai-image': 'OpenAI 生图', 'chat-native': '原生对话生图', 'google-imagen': 'Imagen' }
       function label2(v) { return famLabel[v] || v || '—' }
@@ -1291,12 +1291,12 @@ window.__ModuleLoader__.load({
       return false
     }
 
-    function SettingsPage(react, ui) {
+    function SettingsPage(react) {
       var useState = react.useState
       var useEffect = react.useEffect
       // 组件引用必须稳定：在 Page 外创建一次，否则每次渲染都是新类型，
       // React 会把表单整体卸载重挂，输入框丢焦点（输入一个字符就得重新点击）。
-      var Card = ConfigCard(react, ui)
+      var Card = ConfigCard(react)
       function Page() {
         var configState = useState(null)
         var draftState = useState(null)
@@ -1387,11 +1387,10 @@ window.__ModuleLoader__.load({
           if (!slots || typeof slots.inject !== 'function') return
           try {
             var react = require('react')
-            var ui = require('@deepseek-ai/dsh-client-ui-primitives')
-            var Page = SettingsPage(react, ui)
-            slots.inject('settings.plugins.tab', function () {
+            var Page = SettingsPage(react)
+            slots.inject('settings.section', function () {
               return slots.register({
-                name: 'settings.plugins.tab',
+                name: 'settings.section',
                 id: 'visionforge',
                 order: 30,
                 label: function () { return 'VisionForge' },
