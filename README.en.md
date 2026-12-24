@@ -4,7 +4,7 @@
 
 VisionForge is a deep rework of the open-source vision plugin [liustack/modlens](https://github.com/liustack/modlens) (MIT): it adds the Qwen engine, image generation and editing, an in-app settings card, and an official/plugin dual parse-priority dispatcher. It keeps the upstream's lightweight architecture — on DSH it is just a plugin directory; removing it deletes everything, no official DSH component is modified, and native functionality is untouched.
 
-> **Supported environment**: DSH Desktop **v2.0.17** / DSH harness **0.2.0-rc.2** (verified 2026-10). DSH major releases may change plugin interfaces — re-verify after an upgrade.
+> **Supported environment**: DSH harness **0.3.0-rc.5** (verified 2026-12); 0.2.x series compatible. DSH major releases may change plugin interfaces — re-verify after an upgrade.
 >
 > **Desktop edition note**: the plugin only depends on the **harness** version — official and third-party desktop builds behave identically as long as the harness version matches (tool registration, preview/zoom/download all work the same). The official DSH Desktop is still recommended; third-party builds are not supported upstream.
 
@@ -15,9 +15,10 @@ VisionForge is a deep rework of the open-source vision plugin [liustack/modlens]
 | 0.1.8 and earlier | ≤ 2026-09-27 | harness 0.1.x early | — | Fork/bridge of liustack/modlens 3.26.3 (branding + initial integration) |
 | 0.1.9 | 2026-09-28 | harness 0.1.7-rc.1 | — | First rewritten connection layer (~90% original, upstream credit kept); feature baseline |
 | 0.1.10 | 2026-09-30 | harness 0.1.7 series (-rc.1 / -rc.2) | v2.0.14 (verified 2026-09) | Enhanced 0.1.9: compliance docs, settings card, marketplace prep |
-| **0.2.1** (current) | 2026-10-02 | harness 0.2.0-rc.2 (verified 2026-10); 0.1.7 series compatible | v2.0.17 (verified 2026-10) | Enhanced 0.1.10: 100-char prompt floor + 6-dimension guide check + detail-writing guide + parallel multi-image (no timeout) and 5 bug fixes |
+| 0.2.1 | 2026-10-02 | harness 0.2.0-rc.2 (verified 2026-10); 0.1.7 series compatible | v2.0.17 (verified 2026-10) | Enhanced 0.1.10: 100-char prompt floor + 6-dimension guide check + detail-writing guide + parallel multi-image (no timeout) and 5 bug fixes |
+| **0.3.1** (current) | 2026-12-24 | harness 0.3.0-rc.5 (verified); 0.2.x compatible | — | 0.3.0 adaptation: `engines.dsh` declaration, settings card moved to `settings.section`, dropped client-ui-primitives dependency |
 
-> Install-level compatibility (npm `peerDependencies`): `@deepseek-ai/dsh-client-ui-primitives` allows `>=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-0 <0.3.0-0` (harness 0.1.x and 0.2.x series install); the table lists verified versions.
+> Install-level compatibility: since 0.3.1 the plugin declares `engines.dsh` (`^0.3.0-rc.5`) and no longer depends on `@deepseek-ai/dsh-client-ui-primitives`; the table lists verified versions.
 
 ---
 
